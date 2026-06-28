@@ -1,0 +1,44 @@
+<div class="container-home">
+
+<button
+    class="hamburguer"
+    (click)="toggleMenu()"
+    [class.esconder]="menuAberto">
+    ☰
+</button>
+
+<aside
+    class="menu"
+    [class.menu-aberto]="menuAberto">
+
+    <img src="ford.png" alt="Ford">
+
+    <button class="active">
+        Home
+    </button>
+
+    <button (click)="irDashboard()">
+        Dashboard
+    </button>
+
+    <button class="logout" (click)="logout()">
+        Logout
+    </button>
+
+</aside>
+
+    <main
+    class="conteudo"
+    (click)="menuAberto && fecharMenu()">
+
+        <div class="card">
+
+            <h4>Sistema de dados FORD</h4>
+
+            <h2>Seja bem-vindo(a)!</h2>
+
+        </div>
+
+    </main>
+
+</div>

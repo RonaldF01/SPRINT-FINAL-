@@ -1,0 +1,153 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container-home{
+    display: flex;
+    height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.menu{
+    position: fixed;
+    top: 0;
+    left: -180px;
+    width: 180px;
+    height: 100vh;
+    background: #efefef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    transition: left .35s ease;
+    z-index: 999;   
+}
+
+.menu img{
+    width: 90px;
+    margin-bottom: 30px;
+}
+
+.menu button{
+
+    width: 140px;
+    height: 45px;
+
+    margin: 10px 0;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #0048fd;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all .3s ease;
+
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+
+}
+
+.menu button:hover{
+    background: #0056b3;
+    color: white;
+    transform: translateX(5px);
+}
+
+.menu-aberto{
+
+    left: 0;
+
+}
+
+
+.logout{
+
+    margin-top: auto;
+
+    margin-bottom: 30px;
+
+    background: #d32f2f !important;
+
+    color: white;
+
+}
+
+.logout:hover{
+
+    background: #b71c1c !important;
+
+    transform: translateX(5px);
+
+}
+
+/* ÁREA PRINCIPAL */
+
+.conteudo{
+    flex: 1;
+
+    background-image: url("/ranger.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 700px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+
+.card{
+    width: 100%px;
+    height: 220px;
+
+    background: rgba(255,255,255,.65);
+
+    border: 1px solid #999;
+
+    padding: 25px;
+}
+
+.card h4{
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.card h2{
+    color: #1d75bc;
+}
+
+.hamburguer{
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    border: none;
+    background: transparent;
+    color: #003478;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all .3s ease;
+}
+
+.active{
+    background: #003478 !important;
+    color: white;
+}
+
+.esconder{
+    opacity: 0;
+    transform: scale(.7);
+    pointer-events: none;
+
+}
