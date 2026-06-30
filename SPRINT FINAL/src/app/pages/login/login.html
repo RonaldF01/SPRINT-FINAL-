@@ -17,13 +17,23 @@
 
         <form>
 
-            <input
-                type="text"
-                placeholder="Insira seu e-mail">
+          <input
+            type="text"
+            placeholder="Insira seu usuário"
+            [(ngModel)]="nome"
+            name="nome">
 
-            <input
-                type="password"
-                placeholder="Insira sua senha">
+         <input
+            type="password"
+            placeholder="Insira sua senha"
+            [(ngModel)]="senha"
+            name="senha">
+
+            @if (mensagemErro) {
+            <p class="erro">
+            {{ mensagemErro }}
+            </p>
+            }
 
             <div class="remember">
 
@@ -37,9 +47,11 @@
 
             </div>
 
-            <button (click)="entrar()">
-                Entrar
-            </button>
+           <button
+            type="button"
+            (click)="entrar()">
+            Entrar
+          </button>
 
         </form>
 

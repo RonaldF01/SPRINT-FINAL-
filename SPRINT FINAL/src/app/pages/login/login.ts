@@ -1,18 +1,45 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { ApiService } from '../../services/api';
 
 @Component({
   selector: 'app-login',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
 export class Login {
 
-  constructor(private router: Router) {}
+  nome = '';
+
+  senha = '';
+
+  mensagemErro = '';
+
+  constructor(
+    private router: Router,
+    private api: ApiService
+  ) {}
 
   entrar() {
-    this.router.navigate(['/home']);
+
+    this.api.login(this.nome, this.senha).subscribe({
+
+      next: () => {
+
+        this.router.navigate(['/home']);
+
+      },
+
+      error: (erro) => {
+
+        this.mensagemErro = erro.error.message;
+
+      }
+
+    });
+
   }
 
 }

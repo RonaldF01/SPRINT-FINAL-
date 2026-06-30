@@ -34,17 +34,25 @@
 
         <div class="busca-card">
 
-            <h3>Modelo do veículo</h3>
+            <select (change)="selecionarVeiculo($event)">
 
-            <select>
+                <option value="">
+                    Selecione um veículo
+                </option>
 
-                <option>Selecione um veículo</option>
+            @for (veiculo of veiculos; track veiculo.id) {
+
+                <option [value]="veiculo.id">
+
+                    {{ veiculo.vehicle }}
+
+                </option>
+
+            }
 
             </select>
-
         </div>
 
-        <!-- Cards -->
 
         <div class="cards">
 
@@ -52,7 +60,7 @@
 
                 <h4>Total de vendas</h4>
 
-                <span>0</span>
+                <span>{{ veiculoSelecionado?.volumetotal}}</span>
 
             </div>
 
@@ -60,7 +68,7 @@
 
                 <h4>Veículos conectados</h4>
 
-                <span>0</span>
+                <span>{{ veiculoSelecionado?.connected}}</span>
 
             </div>
 
@@ -68,7 +76,7 @@
 
                 <h4>Software atualizado</h4>
 
-                <span>0</span>
+                <span>{{ veiculoSelecionado?.softwareUpdates}}</span>
 
             </div>
 
@@ -78,7 +86,12 @@
 
         <div class="imagem-veiculo">
 
-            <img src="ranger.png">
+            @if (veiculoSelecionado) {
+
+        <img [src]="veiculoSelecionado.img"
+        alt="Veículo">
+
+        }
 
         </div>
 
@@ -88,7 +101,14 @@
 
             <input
                 type="text"
-                placeholder="Buscar código do veículo">
+                placeholder="Buscar código do veículo"
+                [(ngModel)]="vin">
+
+
+            <button (click)="buscarVeiculo()">
+                Buscar
+            </button>
+
         </div>
 
         <!-- Tabela -->
@@ -99,37 +119,45 @@
 
                 <tr>
 
-                    <th>Código</th>
+                    <th>Código VIN</th>
 
-                    <th>Modelo</th>
+                    <th>Odômetro</th>
 
-                    <th>Ano</th>
+                    <th>Nível de Combustível</th>
 
-                    <th>Conectado</th>
+                    <th>Status</th>
 
-                    <th>Software</th>
+                    <th>Latitude</th>
+
+                    <th>Longitude</th>
 
                 </tr>
 
             </thead>
 
-            <tbody>
+           <tbody>
 
-                <tr>
+            @if (dadosVeiculo) {
 
-                    <td>2FRHDUYS2Y63NHD22454</td>
+            <tr>
 
-                    <td>Ranger</td>
+                <td>{{ vin }}</td>
 
-                    <td>2024</td>
+                <td>{{ dadosVeiculo.odometro }}</td>
 
-                    <td>Sim</td>
+                <td>{{ dadosVeiculo.nivelCombustivel }}%</td>
 
-                    <td>Atualizado</td>
+                <td>{{ dadosVeiculo.status }}</td>
 
-                </tr>
+                <td>{{ dadosVeiculo.lat }}</td>
 
-            </tbody>
+                <td>{{ dadosVeiculo.long }}</td>
+
+            </tr>
+
+            }
+
+        </tbody>
 
         </table>
 
