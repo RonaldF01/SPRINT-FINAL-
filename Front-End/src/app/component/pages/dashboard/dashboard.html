@@ -1,0 +1,161 @@
+<div class="container-dashboard">
+
+    <button
+    class="hamburguer"
+    (click)="toggleMenu()"
+    [class.esconder]="menuAberto">
+        ☰
+    </button>
+
+    <aside
+    class="menu"
+    [class.menu-aberto]="menuAberto">
+
+    <img src="ford.png" alt="Ford">
+
+    <button (click)="voltarHome()">
+        Home
+    </button>
+
+    <button class="active">
+        Dashboard
+    </button>
+
+    <button class="logout" (click)="logout()">
+        Logout
+    </button>
+
+    </aside>
+
+    
+    <main class="conteudo" (click)="menuAberto && fecharMenu()">
+
+
+        <div class="busca-card">
+
+            <select (change)="selecionarVeiculo($event)">
+
+                <option value="">
+                    Selecione um veículo
+                </option>
+
+            @for (veiculo of veiculos; track veiculo.id) {
+
+                <option [value]="veiculo.id">
+
+                    {{ veiculo.vehicle }}
+
+                </option>
+
+            }
+
+            </select>
+        </div>
+
+
+        <div class="cards">
+
+            <div class="card-info">
+
+                <h4>Total de vendas</h4>
+
+                <span>{{ veiculoSelecionado?.volumetotal}}</span>
+
+            </div>
+
+            <div class="card-info">
+
+                <h4>Veículos conectados</h4>
+
+                <span>{{ veiculoSelecionado?.connected}}</span>
+
+            </div>
+
+            <div class="card-info">
+
+                <h4>Software atualizado</h4>
+
+                <span>{{ veiculoSelecionado?.softwareUpdates}}</span>
+
+            </div>
+
+        </div>
+
+        <div class="imagem-veiculo">
+
+            @if (veiculoSelecionado) {
+
+        <img [src]="veiculoSelecionado.img"
+        alt="Veículo">
+
+        }
+
+        </div>
+
+
+        <div class="pesquisa">
+
+            <input
+                type="text"
+                placeholder="Buscar código do veículo"
+                [(ngModel)]="vin">
+
+
+            <button (click)="buscarVeiculo()">
+                Buscar
+            </button>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Código VIN</th>
+
+                    <th>Odômetro</th>
+
+                    <th>Nível de Combustível</th>
+
+                    <th>Status</th>
+
+                    <th>Latitude</th>
+
+                    <th>Longitude</th>
+
+                </tr>
+
+            </thead>
+
+           <tbody>
+
+            @if (dadosVeiculo) {
+
+            <tr>
+
+                <td>{{ vinBuscado }}</td>
+
+                <td>{{ dadosVeiculo.odometro }}</td>
+
+                <td>{{ dadosVeiculo.nivelCombustivel }}%</td>
+
+                <td>{{ dadosVeiculo.status }}</td>
+
+                <td>{{ dadosVeiculo.lat }}</td>
+
+                <td>{{ dadosVeiculo.long }}</td>
+
+            </tr>
+
+            }
+
+        </tbody>
+
+        </table>
+
+    </main>
+
+</div>
